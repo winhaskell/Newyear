@@ -4,10 +4,11 @@
   padding: 0;
 }
 
+/* 核心修改：温润宣纸淡黄 -> 淡淡咖啡暖色渐变雅致 */
 body {
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: linear-gradient(180deg, #7a0c0c 0%, #4a0404 100%);
-  color: #fff6e5;
+  background: linear-gradient(180deg, #fcf8ef 0%, #f1e6d3 100%);
+  color: #3e2b1d; /* 深咖啡色文字，清晰柔和 */
   min-height: 100vh;
 }
 
@@ -18,15 +19,15 @@ body {
 
 .header h1 {
   font-size: 32px;
-  color: #ffd770;
+  color: #9e2a2b; /* 传统朱砂红主标题，保留新年喜庆感 */
   letter-spacing: 4px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 2px 6px rgba(158, 42, 43, 0.1);
 }
 
 .header p {
   margin-top: 8px;
   font-size: 15px;
-  color: #f5d0a9;
+  color: #7a5c43; /* 暖咖啡色副标题 */
 }
 
 .container {
@@ -42,9 +43,9 @@ body {
   aspect-ratio: 16 / 7;
   border-radius: 14px;
   overflow: hidden;
-  border: 2px solid #d4af37;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-  background: #2c0202;
+  border: 2px solid #d4b886; /* 浅香槟金边框 */
+  box-shadow: 0 10px 25px rgba(92, 64, 40, 0.12);
+  background: #e8dcc8;
 }
 
 .carousel-track {
@@ -73,8 +74,8 @@ body {
   left: 0;
   right: 0;
   padding: 28px 20px 14px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
-  color: #ffd770;
+  background: linear-gradient(transparent, rgba(46, 30, 18, 0.72));
+  color: #fff6e0;
   font-size: 18px;
   letter-spacing: 2px;
   text-align: center;
@@ -92,7 +93,7 @@ body {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.55);
   cursor: pointer;
 }
 
@@ -110,7 +111,7 @@ body {
 .form-section h2 {
   text-align: center;
   font-size: 20px;
-  color: #ffd770;
+  color: #8c2d19; /* 沉稳朱红标题 */
   margin-bottom: 16px;
   letter-spacing: 2px;
 }
@@ -118,14 +119,14 @@ body {
 .marquee-container {
   width: 100%;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 215, 112, 0.35);
+  background: rgba(255, 255, 255, 0.65); /* 半透明宣纸白底 */
+  border: 1px solid #dfd0b8;
   border-radius: 12px;
   padding: 18px 0;
   position: relative;
+  box-shadow: inset 0 2px 8px rgba(92, 64, 40, 0.04);
 }
 
-/* 鼠标悬停时暂停滚动，方便阅读 */
 .marquee-container:hover .marquee-track {
   animation-play-state: paused;
 }
@@ -143,14 +144,15 @@ body {
 }
 
 .wish-card {
-  background: linear-gradient(135deg, #fff9eb, #ffefd1);
-  color: #5c1212;
+  background: #ffffff;
+  color: #3e2b1d;
   padding: 14px 20px;
   border-radius: 10px;
   min-width: 240px;
   max-width: 320px;
-  border-left: 4px solid #c92a2a;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid #ebe0ce;
+  border-left: 4px solid #b83b2a; /* 左侧朱红印章竖条点缀 */
+  box-shadow: 0 4px 12px rgba(92, 64, 40, 0.08);
 }
 
 .wish-text {
@@ -162,7 +164,7 @@ body {
 
 .wish-author {
   font-size: 12px;
-  color: #9e2a2b;
+  color: #8c6b4f;
   text-align: right;
   font-weight: bold;
 }
@@ -170,10 +172,11 @@ body {
 /* 3. 留言表单样式 */
 .form-section {
   margin-top: 36px;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 215, 112, 0.3);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #dfd0b8;
   border-radius: 12px;
   padding: 24px;
+  box-shadow: 0 6px 20px rgba(92, 64, 40, 0.06);
 }
 
 .form-row {
@@ -187,15 +190,15 @@ body {
   flex: 1;
   padding: 10px 14px;
   border-radius: 8px;
-  border: 1px solid #d4af37;
-  background: #fffdf8;
-  color: #333;
+  border: 1px solid #d4c2a6;
+  background: #fffdf9;
+  color: #3e2b1d;
   font-size: 14px;
 }
 
 .form-row input[type="text"]:disabled {
-  background: #dcdcdc;
-  color: #888;
+  background: #efe9df;
+  color: #9e8e7c;
 }
 
 .anon-label {
@@ -203,7 +206,7 @@ body {
   align-items: center;
   gap: 6px;
   font-size: 14px;
-  color: #ffd770;
+  color: #6e5038;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -212,9 +215,9 @@ textarea {
   width: 100%;
   padding: 12px 14px;
   border-radius: 8px;
-  border: 1px solid #d4af37;
-  background: #fffdf8;
-  color: #333;
+  border: 1px solid #d4c2a6;
+  background: #fffdf9;
+  color: #3e2b1d;
   font-size: 14px;
   resize: none;
   margin-bottom: 14px;
@@ -223,10 +226,11 @@ textarea {
 .submit-btn {
   width: 100%;
   padding: 12px;
-  background: linear-gradient(90deg, #f59f00, #ffd43b);
-  color: #5c1212;
+  background: linear-gradient(90deg, #b83b2a, #9e2a2b); /* 喜庆朱砂红按钮，醒目大气 */
+  color: #fff8eb;
   font-size: 16px;
   font-weight: bold;
+  letter-spacing: 2px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -242,7 +246,7 @@ textarea {
   text-align: center;
   padding: 20px;
   font-size: 13px;
-  color: rgba(255, 246, 229, 0.6);
+  color: #8c735b;
 }
 
 /* 手机端适配 */
