@@ -1,5 +1,5 @@
 // ================= 0. Supabase 云端数据库配置（已配置完成） =================
-const SUPABASE_URL = 'https://ndrlwevvjttktsqenvep.supabase.co/';
+const SUPABASE_URL = 'https://ndrlwevvjttktsqenvep.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5kcmx3ZXZ2anR0a3RzcWVudmVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NTc3MjQsImV4cCI6MjExNDEzMzcyNH0.H2Si0IQZ0j3a0MtDOimksSIj9W7xYZsE0moT621nLoY';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
