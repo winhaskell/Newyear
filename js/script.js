@@ -9,6 +9,7 @@ if (window.supabase) {
   console.error('Supabase 工具库未加载，请检查 index.html 里的 script 链接！');
 }
 
+
 document.addEventListener('DOMContentLoaded', () => {
   // ================= 1. 两张图片自动轮播 =================
   let currentIndex = 0;
@@ -29,6 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
     window.goToSlide(nextIndex);
   }, 4000);
 
+
+  
   // ================= 2. 云端留言读取与提交 =================
   const marqueeTrack = document.getElementById('marqueeTrack');
   const wishForm = document.getElementById('wishForm');
@@ -97,6 +100,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+
+
+
+  
   // 提交新留言到云端
   if (wishForm) {
     wishForm.addEventListener('submit', async (e) => {
