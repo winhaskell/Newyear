@@ -50,3 +50,12 @@ Success. No rows returned
  
 
 
+
+-- 授予匿名访客（anon）与登录用户（authenticated）对 wishes 表的读写权限
+grant usage on schema public to anon, authenticated;
+grant select, insert on table public.wishes to anon, authenticated;
+grant usage, select on sequence wishes_id_seq to anon, authenticated;
+
+
+Success. No rows returned
+
