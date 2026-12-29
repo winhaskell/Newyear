@@ -1,0 +1,13 @@
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+这行代码其实就是让你的网页直接从网上在线引入 Supabase 官方提供的“连接器脚本”，不需要你自己去下载或安装任何安装包。
+
+拆解它的 3 个部分，你就完全明白了：
+
+1. https://cdn.jsdelivr.net（全球免费公共 CDN 加速库）：它就像一个全网共享的“代码仓库”，
+   专门帮开发者免费托管各种开源软件的脚本文件，打开速度很快。
+   
+2. /npm/@supabase/supabase-js@2（Supabase 官方发布的第 2 代网页版工具包）：你刚上传的那个长文件
+ （里面写着 Original file: /npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js），就是这个地址背后的真实文件本体——它负责帮你的网页和 Supabase 云端数据库“翻译对话”。
+ 
+3. <script src="...">：HTML 的标准标签，意思是“告诉浏览器，运行我自己的 js/script.js 之前，先去网上把这个官方连接器加载进来”。
