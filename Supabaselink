@@ -1,5 +1,4 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 这行代码其实就是让你的网页直接从网上在线引入 Supabase 官方提供的“连接器脚本”，不需要你自己去下载或安装任何安装包。
 
 拆解它的 3 个部分，你就完全明白了：
