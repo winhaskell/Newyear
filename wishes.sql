@@ -59,3 +59,18 @@ grant usage, select on sequence wishes_id_seq to anon, authenticated;
 
 Success. No rows returned
 
+
+
+
+
+
+
+  
+
+select * from wishes order by created_at desc;
+
+delete from wishes where text like '%xxxxxx%';
+
+
+
+
