@@ -72,9 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 先渲染本地兜底祝福，保证页面一打开就有文字滚动
   const fallbackWishes = [
-    { name: "李正衡艺术空间", text: "墨韵迎春，祝大家新年吉祥，万事顺遂！" },
+    { name: "北京访客", text: "祝大家新年吉祥，万事顺遂！" },
     { name: "匿名访客", text: "愿新的一年平安喜乐，所求皆如愿！" },
-    { name: "南京藏友", text: "祝新岁常欢愉，艺术常青，阖家幸福！" }
+    { name: "南京访客", text: "祝新岁常欢愉，艺术常青，阖家幸福！" }
   ];
   renderCards(fallbackWishes);
 
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .from('wishes')
       .select('name, text')
       .order('created_at', { ascending: false })
-      .limit(50);
+      .limit(100); // 改为 100 条
 
     if (error) {
       console.error('读取云端留言失败:', error);
