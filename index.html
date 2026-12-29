@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>岁启新章 · 迎新年祝福墙</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 顶部标题 -->
+  <header class="header">
+    <h1>岁启新章 · 喜迎新春</h1>
+    <p>留下你的新年期许，与大家一起分享喜悦</p>
+  </header>
+
+  <main class="container">
+    <!-- 1. 两张图片自动轮播区 -->
+    <section class="carousel-box">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide">
+          <img src="images/banner1.jpg" alt="迎新年主题海报一">
+          <div class="slide-caption">万象更新 · 共赴新程</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="images/banner2.jpg" alt="迎新年主题海报二">
+          <div class="slide-caption">岁岁常欢愉 · 年年皆胜意</div>
+        </div>
+      </div>
+      <!-- 轮播指示点 -->
+      <div class="carousel-dots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+      </div>
+    </section>
+
+    <!-- 2. 留言滚动播出墙（弹幕/跑马灯效果） -->
+    <section class="wall-section">
+      <h2>✨ 新年祝福实时滚动 ✨</h2>
+      <div class="marquee-container">
+        <div class="marquee-track" id="marqueeTrack">
+          <!-- 留言内容由 script.js 自动生成并无缝循环滚动 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 用户发表留言表单 -->
+    <section class="form-section">
+      <h2>✍️ 写下你的新年寄语</h2>
+      <form id="wishForm">
+        <div class="form-row">
+          <input type="text" id="userName" placeholder="请输入您的署名（勾选匿名可不填）" maxlength="16">
+          <label class="anon-label">
+            <input type="checkbox" id="isAnonymous"> 匿名发送
+          </label>
+        </div>
+        <textarea id="wishContent" rows="3" placeholder="写下新年祝福、心愿或问候（最多 80 字）..." maxlength="80" required></textarea>
+        <button type="submit" class="submit-btn">发送祝福并上墙</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2027 迎新年特别企划 · 祝您新年快乐</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
