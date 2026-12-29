@@ -1,7 +1,13 @@
-// ================= 0. Supabase 云端数据库配置（已配置完成） =================
+// ================= 0. Supabase 云端数据库配置 =================
 const SUPABASE_URL = 'https://ndrlwevvjttktsqenvep.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5kcmx3ZXZ2anR0a3RzcWVudmVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NTc3MjQsImV4cCI6MjExNDEzMzcyNH0.H2Si0IQZ0j3a0MtDOimksSIj9W7xYZsE0moT621nLoY';
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let supabaseClient = null;
+if (window.supabase) {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+} else {
+  console.error('Supabase 工具库未加载，请检查 index.html 里的 script 链接！');
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   // ================= 1. 两张图片自动轮播 =================
@@ -42,15 +48,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 修复：使用标准的 HTML 实体编号 &#39;，避免单引号冲突
   function escapeHTML(str) {
-    return str.replace(/[&<>"']/g, match => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    return String(str).replace(/[&<>"']/g, match => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
     }[match]));
   }
 
-  // 从云端获取最新 50 条全网留言并滚动展示
+  function renderCards(list) {
+    if (!marqueeTrack || !list || list.length === 0) return;
+    const loopList = [...list, ...list];
+    marqueeTrack.innerHTML = loopList.map(item => `
+      <div class="wish-card">
+        <div class="wish-text">“${escapeHTML(item.text)}”</div>
+        <div class="wish-author">—— ${escapeHTML(item.name)}</div>
+      </div>
+    `).join('');
+  }
+
+  // 先渲染本地兜底祝福，保证页面一打开就有文字滚动
+  const fallbackWishes = [
+    { name: "李正衡艺术空间", text: "墨韵迎春，祝大家新年吉祥，万事顺遂！" },
+    { name: "匿名访客", text: "愿新的一年平安喜乐，所求皆如愿！" },
+    { name: "南京藏友", text: "祝新岁常欢愉，艺术常青，阖家幸福！" }
+  ];
+  renderCards(fallbackWishes);
+
+  // 从云端获取最新 50 条全网留言并覆盖展示
   async function loadWishes() {
-    if (!marqueeTrack) return;
+    if (!supabaseClient) return;
     const { data, error } = await supabaseClient
       .from('wishes')
       .select('name, text')
@@ -63,13 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (data && data.length > 0) {
-      const loopList = [...data, ...data];
-      marqueeTrack.innerHTML = loopList.map(item => `
-        <div class="wish-card">
-          <div class="wish-text">“${escapeHTML(item.text)}”</div>
-          <div class="wish-author">—— ${escapeHTML(item.name)}</div>
-        </div>
-      `).join('');
+      renderCards(data);
     }
   }
 
@@ -79,6 +103,11 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const text = wishContentInput.value.trim();
       if (!text) return;
+
+      if (!supabaseClient) {
+        alert('数据库连接未初始化，请检查 index.html 中的 Supabase 脚本引入');
+        return;
+      }
 
       const name = isAnonymousCheckbox.checked || !userNameInput.value.trim()
         ? "匿名访客"
@@ -99,13 +128,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (error) {
-        alert('发送失败，请检查网络或数据库表是否已创建');
+        alert('发送失败：' + error.message);
         console.error('提交留言失败:', error);
         return;
       }
 
       wishContentInput.value = '';
-      await loadWishes(); // 立即刷新滚动墙
+      await loadWishes();
       alert('祝福已成功送上全网滚动墙！');
     });
   }
